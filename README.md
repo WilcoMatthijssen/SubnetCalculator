@@ -7,16 +7,16 @@ SubnetCalculator is a program to plan and calculate the size of your network.
 
 **You can get the latest version by clicking [here](https://github.com/WilcoMatthijssen/SubnetCalculator/blob/master/SubnetCalculator.exe).**
 
-Works on Windows 10. Other operating systems could work but I havent tested it.
+Works on Windows 10. Other operating systems could work, but I haven't tested it.
 
 *This program is unsigned which means Windows will complain that this program could be unsafe.*
   
 
 ## How to use
-For the subnetcalculator to work it needs 2 things: an **IP address** and a **prefix**.  
+For the subnet calculator to work it needs 2 things: an **IP address** and a **prefix**.  
 The IP
 
-The IP address box allows public and private IP addresses. It can by set by typing it in the left part of the top purple box.  
+The IP address box allows public and private IP addresses. It can be set by typing it in the left part of the top purple box.  
 
 ![image](SubnetCalculator/Properties/IPdemo.PNG)
 
@@ -25,10 +25,10 @@ The prefix is a number between 8 and 30 and can be set by typing it in the prefi
 ![image](SubnetCalculator/Properties/Prefixdemo.PNG)
 ![image](SubnetCalculator/Properties/Prefixdemo1.PNG)
 
-When thats done it automaticly calculates all the things seen below.
+When that's done it automatically calculates all the things seen below.
 
 - Network ID  
-Network ID is the portion of an IP address that identifies the TCP/IP network on which a host resides.  
+The network ID is the portion of an IP address that identifies the TCP/IP network on which a host resides.  
 ![image](SubnetCalculator/Properties/NtwrkID.PNG)
 
 
@@ -43,11 +43,11 @@ First and last usable IP in network.
 
 
 - Subnet mask & Wildcard mask  
-Bits specifying what is used for the network/subnet and what isnt.  
+Bits specifying what is used for the network/subnet and what isn't.  
 ![image](SubnetCalculator/Properties/Mask.PNG)
 
 - Hosts  
-Amount of useable hosts with this network.  
+Amount of usable hosts with this network.  
 ![image](SubnetCalculator/Properties/Hosts.PNG)
 
 
