@@ -104,8 +104,9 @@ namespace SubnetCalculatorGUI
                 }
                 catch
                 {
-
+                    // ignored
                 }
+
                 if (calc.Prefix.ToString() == Prefix.Text)
                 {
                     PrefixSlider.Value = calc.Prefix;

@@ -16,12 +16,12 @@ MinHeight="500"
 MinWidth="360"
 	
 
-Icon="Properties\SubnetCalc.ico"
+
 TextElement.FontFamily="Lucinda Console"
 >
 
 	
-<!--		STYLE DEFINITIONS		-->
+
 	
 <Window.Resources>
 
