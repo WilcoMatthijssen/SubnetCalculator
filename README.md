@@ -1,7 +1,7 @@
 # SubnetCalculator  
 SubnetCalculator is a program to plan and calculate the size of your network.  
 
-![image](Properties/Demo.gif)
+![image](SubnetCalculator/Properties/Demo.gif)
 
 ## Installation
 
@@ -18,37 +18,37 @@ The IP
 
 The IP address box allows public and private IP addresses. It can by set by typing it in the left part of the top purple box.  
 
-![image](Properties/IPdemo.PNG)
+![image](SubnetCalculator/Properties/IPdemo.PNG)
 
 The prefix is a number between 8 and 30 and can be set by typing it in the prefix textbox (the area after the / in the top purple box) or the slider below that.  
 
-![image](Properties/Prefixdemo.PNG)
-![image](Properties/Prefixdemo1.PNG)
+![image](SubnetCalculator/Properties/Prefixdemo.PNG)
+![image](SubnetCalculator/Properties/Prefixdemo1.PNG)
 
 When thats done it automaticly calculates all the things seen below.
 
 - Network ID  
 Network ID is the portion of an IP address that identifies the TCP/IP network on which a host resides.  
-![image](Properties/NtwrkID.PNG)
+![image](SubnetCalculator/Properties/NtwrkID.PNG)
 
 
 - Broadcast ID  
 Broadcast address is the last address in the network, and it is used for addressing all the nodes in the network at the same time.  
-![image](Properties/NtwrkID.PNG)
+![image](SubnetCalculator/Properties/NtwrkID.PNG)
 
 
 - First IP & Last IP  
 First and last usable IP in network.  
-![image](Properties/IPRange.PNG)
+![image](SubnetCalculator/Properties/IPRange.PNG)
 
 
 - Subnet mask & Wildcard mask  
 Bits specifying what is used for the network/subnet and what isnt.  
-![image](Properties/Mask.PNG)
+![image](SubnetCalculator/Properties/Mask.PNG)
 
 - Hosts  
 Amount of useable hosts with this network.  
-![image](Properties/Hosts.PNG)
+![image](SubnetCalculator/Properties/Hosts.PNG)
 
 
 ## Future developments
