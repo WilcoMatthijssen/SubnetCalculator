@@ -1,40 +1,76 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Text.RegularExpressions;
 
-namespace SubnetCalculatorGUI
+namespace SubnetCalculator
 {
-    class SubnetCalculator
+    public class Ipv4 : IFormattable
+    {
+        
+        public uint Value { get; set; }
+        public string Text { get => Value.ToString();
+            set => Value = FromString(value);
+        }
+        public string ToString(string? format, IFormatProvider? formatProvider)
+        {
+            byte[] bytes = BitConverter.GetBytes(Value);
+
+            // flip little-endian to big-endian(network order)
+            if (BitConverter.IsLittleEndian)
+            {
+                Array.Reverse(bytes);
+            }
+            return new System.Net.IPAddress(bytes).ToString();
+
+        }
+        
+        private static uint FromString(string value)
+        {
+            string pattern = @"^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$";
+            Match match = Regex.Match(value, pattern);
+
+            if (match.Success)
+            {
+                string[] octets = value.Split('.');
+                uint ipAsUint = (uint.Parse(octets[0]) << 24) |
+                                (uint.Parse(octets[1]) << 16) |
+                                (uint.Parse(octets[2]) << 8) |
+                                uint.Parse(octets[3]);
+                return ipAsUint;
+            }
+
+            throw new FormatException();
+        }
+    }
+    
+    
+    internal class SubnetCalculator
     {
         //Decimal for 192.168.0.1
-        private UInt32 ip = 3232235521;
+        private UInt32 _ip = 3232235521;
         // Prefix
-        private UInt16 prefix = 24;
+        private UInt16 _prefix = 24;
 
-        private UInt32 subnetMask;
-        private UInt32 wildcardMask;
+        private UInt32 _subnetMask;
+        private UInt32 _wildcardMask;
 
-        private UInt32 firstIp;
-        private UInt32 lastIp;
+        private UInt32 _firstIp;
+        private UInt32 _lastIp;
 
-        private UInt32 networkID;
-        private UInt32 broadcast;
+        private UInt32 _networkId;
+        private UInt32 _broadcast;
 
-        private UInt32 hosts;
+        private UInt32 _hosts;
 
-        public SubnetCalculator() { calculate(); }
+        public SubnetCalculator() { Calculate(); }
         public string Ip
         {
-            get { return IpToString(ip); }
+            get => IpToString(_ip);
             set {
                 // Check if string be converted to ip
                 System.Net.IPAddress newIp;
                 if (System.Net.IPAddress.TryParse(value, out newIp)){
-                    ip = IpAsUInt32(newIp);
+                    _ip = IpAsUInt32(newIp);
 
-                    calculate();
+                    Calculate();
                 };
                 
 
@@ -43,34 +79,34 @@ namespace SubnetCalculatorGUI
 
         public UInt16 Prefix
         {
-            get { return prefix; }
+            get => _prefix;
             set
             {
                 if (value > 0 && value <= 30)
                 {
-                    prefix = value;
+                    _prefix = value;
  
-                    calculate();
+                    Calculate();
                 }
             }
         }
 
 
-        public void calculate()
+        public void Calculate()
         {
             //prefix stuff
-            subnetMask = UInt32.MaxValue << (32 - prefix);
-            wildcardMask = ~subnetMask;
+            _subnetMask = UInt32.MaxValue << (32 - _prefix);
+            _wildcardMask = ~_subnetMask;
 
             //ip range
-            networkID = ip & subnetMask;
-            broadcast = networkID | wildcardMask;
+            _networkId = _ip & _subnetMask;
+            _broadcast = _networkId | _wildcardMask;
 
             //ip range
-            firstIp = networkID + 1;
-            lastIp = broadcast - 1;
+            _firstIp = _networkId + 1;
+            _lastIp = _broadcast - 1;
 
-            hosts = wildcardMask -1;
+            _hosts = _wildcardMask -1;
 
        
         }
@@ -102,44 +138,19 @@ namespace SubnetCalculatorGUI
         }
 
 
-        public string FirstIp
-        {
-            get { return IpToString(firstIp); }
-        }
-        public string LastIp
-        {
-            get { return IpToString(lastIp); }
-        }
-        public string NetworkID
-        {
-            get { return IpToString(networkID); }
-        }
-        public string BroadCast
-        {
-            get { return IpToString(broadcast); }
-        }
-        public string WildcardMask
-        {
-            get { return IpToString(wildcardMask); }
-        }
-        public string SubnetMask
-        {
-            get { return IpToString(subnetMask); }
-        }
+        public string FirstIp => IpToString(_firstIp);
 
-        public string Hosts
-        {
-            get { return hosts.ToString(); }
-        }
+        public string LastIp => IpToString(_lastIp);
 
+        public string NetworkId => IpToString(_networkId);
 
+        public string BroadCast => IpToString(_broadcast);
+
+        public string WildcardMask => IpToString(_wildcardMask);
+
+        public string SubnetMask => IpToString(_subnetMask);
+
+        public string Hosts => _hosts.ToString();
     }
-
-
-
-    //public class SubnetCalculatorString: SubnetCalculator
-    //{
-
-    //}
-
+    
 }

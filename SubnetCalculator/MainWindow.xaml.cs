@@ -11,13 +11,15 @@ namespace SubnetCalculatorGUI
 
     public class Cbx
     {
-        UInt16 num=420;
-        public string Text { get { return String.Format("/{0} \t {1} IPs", num, (1u << (32 - (int)num) )-2); } }
-        public UInt16 Value { get { return num; } set { num = (UInt16)value; } }
+        private UInt16 _num=420;
+        public string Text => $"/{_num} \t {(1u << (32 - (int)_num) )-2} IPs";
+        public UInt16 Value { get => _num;
+            set => _num = (UInt16)value;
+        }
  
         public override string ToString()
         {
-            return "/" + num.ToString(); 
+            return "/" + _num.ToString(); 
         }
     }
 
@@ -30,18 +32,18 @@ namespace SubnetCalculatorGUI
     /// </summary>
     public partial class MainWindow : Window
     {
-        bool isInitialized = false;
-        SubnetCalculator calc = new SubnetCalculator();
+        private readonly bool _isInitialized = false;
+        private readonly SubnetCalculator.SubnetCalculator _calc = new SubnetCalculator.SubnetCalculator();
 
         public MainWindow()
         {
             InitializeComponent();
-            isInitialized = true;
+            _isInitialized = true;
  
             // Change all input to default values from calc.
-            IP.Text = calc.Ip;
-            Prefix.Text = calc.Prefix.ToString();
-            PrefixSlider.Value = (double) calc.Prefix;
+            Ip.Text = _calc.Ip;
+            Prefix.Text = _calc.Prefix.ToString();
+            PrefixSlider.Value = (double) _calc.Prefix;
 
             // Refresh display with updated values.
             Refresh();
@@ -51,17 +53,17 @@ namespace SubnetCalculatorGUI
         // Refresh display with updated values.
         private void Refresh()
         {
-            if (isInitialized)
+            if (_isInitialized)
             { 
-                txtbxNetworkID.Text = calc.NetworkID;
-                txtbxBroadcast.Text = calc.BroadCast;
+                TxtbxNetworkId.Text = _calc.NetworkId;
+                TxtbxBroadcast.Text = _calc.BroadCast;
 
-                txtbxFirstIP.Text   = calc.FirstIp;
-                txtbxLastIP.Text    = calc.LastIp;
+                TxtbxFirstIp.Text   = _calc.FirstIp;
+                TxtbxLastIp.Text    = _calc.LastIp;
 
-                txtbxSubnet.Text    = calc.SubnetMask;
-                txtbxWildcard.Text  = calc.WildcardMask;
-                txtbxHosts.Text     = calc.Hosts;
+                TxtbxSubnet.Text    = _calc.SubnetMask;
+                TxtbxWildcard.Text  = _calc.WildcardMask;
+                TxtbxHosts.Text     = _calc.Hosts;
             }
             
         }
@@ -74,8 +76,8 @@ namespace SubnetCalculatorGUI
             if (!Prefix.IsSelectionActive)
             {
                 var slider = sender as Slider;
-                calc.Prefix = (ushort) slider.Value;
-                Prefix.Text = calc.Prefix.ToString();
+                _calc.Prefix = (ushort) slider.Value;
+                Prefix.Text = _calc.Prefix.ToString();
                 this.Refresh();
             }
         }
@@ -83,33 +85,32 @@ namespace SubnetCalculatorGUI
 
         private void InputChanged(object sender, TextChangedEventArgs e)
         {
-            var textbox = sender as TextBox;
-            if(textbox.Name == "IP")
+            if(sender is TextBox { Name: "IP" })
             {
-                calc.Ip = IP.Text;
-                if (calc.Ip == IP.Text)
+                _calc.Ip = Ip.Text;
+                if (_calc.Ip == Ip.Text)
                 {
-                    IP.BorderBrush = System.Windows.Media.Brushes.Green;
+                    Ip.BorderBrush = System.Windows.Media.Brushes.Green;
                 }
                 else
                 {
-                    IP.BorderBrush = System.Windows.Media.Brushes.Red;
+                    Ip.BorderBrush = System.Windows.Media.Brushes.Red;
                 }
             }
             else
             {
                 try 
                 {
-                    calc.Prefix = Convert.ToUInt16(Prefix.Text); 
+                    _calc.Prefix = Convert.ToUInt16(Prefix.Text); 
                 }
                 catch
                 {
                     // ignored
                 }
 
-                if (calc.Prefix.ToString() == Prefix.Text)
+                if (_calc.Prefix.ToString() == Prefix.Text)
                 {
-                    PrefixSlider.Value = calc.Prefix;
+                    PrefixSlider.Value = _calc.Prefix;
                     Prefix.BorderBrush = System.Windows.Media.Brushes.Green;
                 }
                 else
@@ -118,10 +119,9 @@ namespace SubnetCalculatorGUI
                 }
             }
             Refresh();
-
         }
 
-        // Only allow number or dots in text.
+        // Only allow numbers or dots in text.
         private void InputPreviewTextInput(object sender, TextCompositionEventArgs e)
         {
             Regex regex = new Regex("[^0-9.]+");
