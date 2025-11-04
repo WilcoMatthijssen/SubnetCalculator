@@ -67,5 +67,14 @@ namespace SubnetCalculator {
                 return ResourceManager.GetString("icon", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Network ID is the portion of an IP address that identifies the TCP/IP network on which a host resides..
+        /// </summary>
+        internal static string NetworkID_ToolTip {
+            get {
+                return ResourceManager.GetString("NetworkID.ToolTip", resourceCulture);
+            }
+        }
     }
 }

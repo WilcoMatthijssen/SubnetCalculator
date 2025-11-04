@@ -1,73 +1,30 @@
-﻿using System;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Navigation;
 
-
-namespace SubnetCalculatorGUI
+namespace SubnetCalculator
 {
-
-    public class Cbx
-    {
-        private UInt16 _num=420;
-        public string Text => $"/{_num} \t {(1u << (32 - (int)_num) )-2} IPs";
-        public UInt16 Value { get => _num;
-            set => _num = (UInt16)value;
-        }
- 
-        public override string ToString()
-        {
-            return "/" + _num.ToString(); 
-        }
-    }
-
-
-
-
-
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
     public partial class MainWindow : Window
     {
-        private readonly bool _isInitialized = false;
-        private readonly SubnetCalculator.SubnetCalculator _calc = new SubnetCalculator.SubnetCalculator();
+        private  Calculator _calc =new ();
+        public  Calculator Calc => _calc;
 
         public MainWindow()
         {
             InitializeComponent();
-            _isInitialized = true;
+            
+            _calc.Ip = Ipv4TextBox.ToString();
+            Ipv4TextBox.PropertyChanged += (sender, args) => _calc.Ip = Ipv4TextBox.ToString();
  
             // Change all input to default values from calc.
-            Ip.Text = _calc.Ip;
             Prefix.Text = _calc.Prefix.ToString();
             PrefixSlider.Value = (double) _calc.Prefix;
-
-            // Refresh display with updated values.
-            Refresh();
         }
-
-  
-        // Refresh display with updated values.
-        private void Refresh()
-        {
-            if (_isInitialized)
-            { 
-                TxtbxNetworkId.Text = _calc.NetworkId;
-                TxtbxBroadcast.Text = _calc.BroadCast;
-
-                TxtbxFirstIp.Text   = _calc.FirstIp;
-                TxtbxLastIp.Text    = _calc.LastIp;
-
-                TxtbxSubnet.Text    = _calc.SubnetMask;
-                TxtbxWildcard.Text  = _calc.WildcardMask;
-                TxtbxHosts.Text     = _calc.Hosts;
-            }
-            
-        }
-
 
         // Give changed subnet mask to calc and refresh displayed information.
         private void Slider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
@@ -75,10 +32,11 @@ namespace SubnetCalculatorGUI
             //Prevent prefix from being changed while selected
             if (!Prefix.IsSelectionActive)
             {
-                var slider = sender as Slider;
-                _calc.Prefix = (ushort) slider.Value;
+                if (sender is Slider slider)
+                {
+                    _calc.Prefix = (ushort)slider.Value;
+                }
                 Prefix.Text = _calc.Prefix.ToString();
-                this.Refresh();
             }
         }
 
@@ -87,15 +45,15 @@ namespace SubnetCalculatorGUI
         {
             if(sender is TextBox { Name: "IP" })
             {
-                _calc.Ip = Ip.Text;
-                if (_calc.Ip == Ip.Text)
-                {
-                    Ip.BorderBrush = System.Windows.Media.Brushes.Green;
-                }
-                else
-                {
-                    Ip.BorderBrush = System.Windows.Media.Brushes.Red;
-                }
+                // _calc.Ip = Ip.Text;
+                // if (_calc.Ip == Ip.Text)
+                // {
+                //     Ip.BorderBrush = System.Windows.Media.Brushes.Green;
+                // }
+                // else
+                // {
+                //     Ip.BorderBrush = System.Windows.Media.Brushes.Red;
+                // }
             }
             else
             {
@@ -118,7 +76,6 @@ namespace SubnetCalculatorGUI
                     Prefix.BorderBrush = System.Windows.Media.Brushes.Red;
                 }
             }
-            Refresh();
         }
 
         // Only allow numbers or dots in text.
@@ -134,7 +91,5 @@ namespace SubnetCalculatorGUI
         {
             System.Diagnostics.Process.Start(e.Uri.AbsoluteUri);
         }
-
-        
     }
 }

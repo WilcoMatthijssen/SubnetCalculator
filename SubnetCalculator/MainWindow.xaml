@@ -1,5 +1,5 @@
 ﻿<Window
-    x:Class="SubnetCalculatorGUI.MainWindow"
+    x:Class="SubnetCalculator.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -14,6 +14,7 @@
 
     MinHeight="500"
     MinWidth="360"
+    DataContext="{Binding RelativeSource={RelativeSource Self}}"
 
 
     TextElement.FontFamily="Lucinda Console">
@@ -65,7 +66,6 @@
     </Window.Resources>
 
     <!--		VISUAL DEFINITIONS			-->
-
     <Border Background="White">
         <Grid>
             <Grid.RowDefinitions>
@@ -76,7 +76,6 @@
             </Grid.RowDefinitions>
 
             <!--		INPUT DEFINITIONS		-->
-
             <Grid Grid.Row="0">
 
                 <Grid.RowDefinitions>
@@ -108,8 +107,9 @@
                             <ColumnDefinition Width="0.1*" />
                             <ColumnDefinition Width="1*" />
                         </Grid.ColumnDefinitions>
+                        <local:Ipv4TextBox x:Name="Ipv4TextBox" Grid.Column="0" />
 
-                        <TextBox Grid.Column="0" x:Name="Ip" Style="{StaticResource InputValueStyle}" />
+                        <!-- <TextBox Grid.Column="0" x:Name="Ip" Style="{StaticResource InputValueStyle}" /> -->
                         <TextBlock Text="/" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"
                                    FontSize="30" Foreground="White" />
                         <TextBox Grid.Column="2" x:Name="Prefix" MaxLength="2" Style="{StaticResource InputValueStyle}" />
@@ -136,12 +136,8 @@
                         x:Name="PrefixSlider"
                         Value="24"
                         Margin="20,0"
-
                         Foreground="Purple" />
-
-
             </StackPanel>
-
 
             <!--		PROPERTY DEFINITIONS		-->
             <Border Grid.Row="2" Style="{StaticResource BorderStyle}">
@@ -165,37 +161,49 @@
                     <Label Content="Network ID:" Style="{StaticResource PropNameStyle}" Grid.Column="0" Grid.Row="0"
                            Target="{Binding ElementName=TxtbxNetworkId}"
                            ToolTip="Network ID is the portion of an IP address that identifies the TCP/IP network on which a host resides." />
-                    <TextBox x:Name="TxtbxNetworkId" Style="{StaticResource PropValueStyle}" Grid.Column="1"
+                    <TextBox x:Name="TxtbxNetworkId"
+                             Text="{Binding Calc.NetworkId, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
+                             Style="{StaticResource PropValueStyle}" Grid.Column="1"
                              Grid.Row="0" />
 
                     <!--Broadcast IP-->
                     <Label Content="Broadcast IP:" Style="{StaticResource PropNameStyle}" Grid.Column="0" Grid.Row="1"
                            Target="{Binding ElementName=TxtbxBroadcast}"
                            ToolTip="Broadcast address is the last address in the network, and it is used for addressing all the nodes in the network at the same time." />
-                    <TextBox x:Name="TxtbxBroadcast" Style="{StaticResource PropValueStyle}" Grid.Column="1"
+                    <TextBox x:Name="TxtbxBroadcast"
+                             Text="{Binding Calc.BroadCast, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
+                             Style="{StaticResource PropValueStyle}" Grid.Column="1"
                              Grid.Row="1" />
 
                     <!--First IP-->
                     <Label Content="First IP:" Style="{StaticResource PropNameStyle}" Grid.Column="0" Grid.Row="2"
                            Target="{Binding ElementName=TxtbxFirstIp}" ToolTip="First usable IP in network." />
-                    <TextBox x:Name="TxtbxFirstIp" Style="{StaticResource PropValueStyle}" Grid.Column="1" Grid.Row="2" />
+                    <TextBox x:Name="TxtbxFirstIp"
+                             Text="{Binding Calc.FirstIp, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
+                             Style="{StaticResource PropValueStyle}" Grid.Column="1" Grid.Row="2" />
 
                     <!--Last IP-->
                     <Label Content="Last IP:" Style="{StaticResource PropNameStyle}" Grid.Column="0" Grid.Row="3"
                            Target="{Binding ElementName=TxtbxLastIp}" ToolTip="Last usable IP in network." />
-                    <TextBox x:Name="TxtbxLastIp" Style="{StaticResource PropValueStyle}" Grid.Column="1" Grid.Row="3" />
+                    <TextBox x:Name="TxtbxLastIp"
+                             Text="{Binding Calc.LastIp, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
+                             Style="{StaticResource PropValueStyle}" Grid.Column="1" Grid.Row="3" />
 
                     <!--Subnet mask-->
                     <Label Content="Subnet mask:" Style="{StaticResource PropNameStyle}" Grid.Column="0" Grid.Row="4"
                            Target="{Binding ElementName=TxtbxSubnet}"
                            ToolTip="Masks the bytes used for the network that cant be used for hosts." />
-                    <TextBox x:Name="TxtbxSubnet" Style="{StaticResource PropValueStyle}" Grid.Column="1" Grid.Row="4" />
+                    <TextBox x:Name="TxtbxSubnet"
+                             Text="{Binding Calc.SubnetMask, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
+                             Style="{StaticResource PropValueStyle}" Grid.Column="1" Grid.Row="4" />
 
                     <!--Wildcard Mask-->
                     <Label Content="Wildcard mask:" Style="{StaticResource PropNameStyle}" Grid.Column="0" Grid.Row="5"
                            Target="{Binding ElementName=TxtbxWildcard}"
                            ToolTip="Masks the bytes used for the hosts that arent used to specify the network." />
-                    <TextBox x:Name="TxtbxWildcard" Style="{StaticResource PropValueStyle}" Grid.Column="1"
+                    <TextBox x:Name="TxtbxWildcard"
+                             Text="{Binding Calc.WildcardMask, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
+                             Style="{StaticResource PropValueStyle}" Grid.Column="1"
                              Grid.Row="5" />
 
 
@@ -203,7 +211,9 @@
                     <Label Content="Hosts:" Style="{StaticResource PropNameStyle}" Grid.Column="0" Grid.Row="6"
                            Target="{Binding ElementName=TxtbxHosts}"
                            ToolTip="Amount of useable hosts inside the network." />
-                    <TextBox x:Name="TxtbxHosts" Style="{StaticResource PropValueStyle}" Grid.Column="1" Grid.Row="6" />
+                    <TextBox x:Name="TxtbxHosts"
+                             Text="{Binding Calc.Hosts, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
+                             Style="{StaticResource PropValueStyle}" Grid.Column="1" Grid.Row="6" />
 
                 </Grid>
             </Border>
